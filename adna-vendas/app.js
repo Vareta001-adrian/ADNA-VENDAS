@@ -504,6 +504,7 @@
             '<button type="button" data-acao="pagamento">Registrar pagamento</button>' +
             '<button type="button" data-acao="ficha">Ver ficha</button>' +
             '<button type="button" data-acao="arquivar">' + (cliente.arquivado ? "Desarquivar" : "Arquivar") + "</button>" +
+            '<button type="button" data-acao="excluir">Excluir cliente</button>' +
           "</div></div>";
       li.querySelector(".nome-cliente").addEventListener("click", function () {
         if (cliente.pendente) abrirEdicaoCliente(cliente.id);
@@ -530,6 +531,7 @@
             salvarDados();
             renderClientes();
           }
+          if (acao === "excluir") excluirClienteConfirmacao(cliente);
         });
       });
       lista.appendChild(li);
@@ -540,6 +542,31 @@
     return String(texto).replace(/[&<>"']/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
+  }
+
+  // Excluir cliente: apaga o cliente E todo o histórico dele
+  // (compras e pagamentos), mesmo com dívida. A dívida some do
+  // Total na rua. Não dá para desfazer, por isso sempre confirma.
+  function excluirClienteConfirmacao(cliente) {
+    var resumo = L.resumoCliente(dados.lancamentos, cliente);
+    var deve = resumo.deveCentavos;
+    var texto = "<p>Você vai excluir <strong>" + escapeHtml(cliente.nome || "este cliente") +
+      "</strong> para sempre.</p>" +
+      "<p>Vai apagar também todas as compras e pagamentos dele no histórico." +
+      (deve > 0 ? " Ele deve <strong>" + L.formatarReais(deve) +
+        "</strong> e essa dívida vai sumir do Total na rua." : " Ele não deve nada.") +
+      "</p><p><strong>Não dá para desfazer.</strong> Tem certeza?</p>";
+    abrirModal("Excluir cliente?", texto, [
+      { texto: "Cancelar", classe: "secundario", acao: fecharModal },
+      { texto: "Excluir", classe: "perigo", acao: function () {
+        var resultado = L.excluirCliente(dados.clientes, dados.lancamentos, cliente.id);
+        dados.clientes = resultado.clientes;
+        dados.lancamentos = resultado.lancamentos;
+        salvarDados();
+        fecharModal();
+        renderClientes();
+      } },
+    ]);
   }
 
   // ---------- ficha do cliente ----------
@@ -1040,7 +1067,19 @@
 
     $("menu-inicio").addEventListener("click", function () { mostrarTela("inicio"); });
     $("menu-clientes").addEventListener("click", function () { mostrarTela("clientes"); });
-    $("menu-sair").addEventListener("click", sairDaConta);
+    $("menu-sair").addEventListener("click", function () {
+      document.querySelectorAll(".menu-tres-pontos.aberto").forEach(function (m) { m.classList.remove("aberto"); });
+      sairDaConta();
+    });
+    // Menu da conta (3 pontinhos) no cabeçalho: abre e fecha.
+    $("botao-menu-conta").addEventListener("click", function (e) {
+      e.stopPropagation();
+      var menu = document.querySelector(".menu-conta");
+      document.querySelectorAll(".menu-tres-pontos.aberto").forEach(function (m) {
+        if (m !== menu) m.classList.remove("aberto");
+      });
+      menu.classList.toggle("aberto");
+    });
     $("botao-ver-clientes").addEventListener("click", function () { mostrarTela("clientes"); });
     $("botao-adicionar-cliente").addEventListener("click", function () {
       var cliente = L.criarClienteVazio();

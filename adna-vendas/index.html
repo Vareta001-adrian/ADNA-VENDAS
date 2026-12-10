@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#a8324a">
+  <meta name="theme-color" content="#FC3B7F">
   <meta name="description" content="Adna Vendas — controle de vendas a crediário da loja Adna Vendas.">
   <title>Adna Vendas</title>
   <link rel="manifest" href="manifest.webmanifest">
@@ -16,43 +16,50 @@
        São só desenhos SVG discretos, não é foto da loja. -->
   <div class="decor decor-1" aria-hidden="true">
     <svg viewBox="0 0 200 200" fill="none">
-      <circle cx="100" cy="60" r="26" fill="#f6d9d4"/>
-      <circle cx="70" cy="90" r="26" fill="#e6ddf2"/>
-      <circle cx="130" cy="90" r="26" fill="#f6d9d4"/>
-      <circle cx="86" cy="116" r="26" fill="#e6ddf2"/>
-      <circle cx="114" cy="116" r="26" fill="#f6d9d4"/>
-      <circle cx="100" cy="90" r="16" fill="#c9a24b"/>
-      <rect x="94" y="140" width="12" height="44" rx="6" fill="#a8324a" opacity="0.5"/>
+      <circle cx="100" cy="60" r="26" fill="#ffd1e3"/>
+      <circle cx="70" cy="90" r="26" fill="#dbe4ff"/>
+      <circle cx="130" cy="90" r="26" fill="#ffd1e3"/>
+      <circle cx="86" cy="116" r="26" fill="#dbe4ff"/>
+      <circle cx="114" cy="116" r="26" fill="#ffd1e3"/>
+      <circle cx="100" cy="90" r="16" fill="#0032A8"/>
+      <rect x="94" y="140" width="12" height="44" rx="6" fill="#FC3B7F" opacity="0.5"/>
     </svg>
   </div>
   <div class="decor decor-2" aria-hidden="true">
     <svg viewBox="0 0 200 200" fill="none">
-      <rect x="70" y="40" width="60" height="90" rx="12" fill="#f6d9d4"/>
-      <rect x="82" y="22" width="36" height="26" rx="8" fill="#c9a24b"/>
-      <rect x="92" y="10" width="16" height="16" rx="6" fill="#a8324a" opacity="0.6"/>
-      <circle cx="160" cy="150" r="22" fill="#e6ddf2"/>
-      <circle cx="40" cy="160" r="16" fill="#f6d9d4"/>
+      <rect x="70" y="40" width="60" height="90" rx="12" fill="#ffd1e3"/>
+      <rect x="82" y="22" width="36" height="26" rx="8" fill="#0032A8"/>
+      <rect x="92" y="10" width="16" height="16" rx="6" fill="#FC3B7F" opacity="0.6"/>
+      <circle cx="160" cy="150" r="22" fill="#dbe4ff"/>
+      <circle cx="40" cy="160" r="16" fill="#ffd1e3"/>
     </svg>
   </div>
   <div class="decor decor-3" aria-hidden="true">
     <svg viewBox="0 0 200 200" fill="none">
-      <rect x="55" y="70" width="90" height="70" rx="10" fill="#e6ddf2"/>
-      <path d="M100 70 L100 40 M100 55 L75 45 M100 55 L125 45" stroke="#c9a24b" stroke-width="6" stroke-linecap="round"/>
-      <circle cx="165" cy="60" r="18" fill="#f6d9d4"/>
-      <circle cx="30" cy="50" r="12" fill="#e6ddf2"/>
+      <rect x="55" y="70" width="90" height="70" rx="10" fill="#dbe4ff"/>
+      <path d="M100 70 L100 40 M100 55 L75 45 M100 55 L125 45" stroke="#0032A8" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="165" cy="60" r="18" fill="#ffd1e3"/>
+      <circle cx="30" cy="50" r="12" fill="#dbe4ff"/>
     </svg>
   </div>
 
   <header class="cabecalho">
     <h1 class="marca">Adna Vendas</h1>
     <p class="subtitulo">Perfumaria e Variedades</p>
+    <!-- Menu da conta (3 pontinhos) no canto direito do cabeçalho.
+         Só aparece depois do login. -->
+    <div class="menu-tres-pontos menu-conta">
+      <button type="button" id="botao-menu-conta" aria-label="Opções da conta">⋮</button>
+      <div class="opcoes">
+        <button type="button" id="menu-sair">Sair desta conta</button>
+      </div>
+    </div>
   </header>
 
   <!-- Menu lateral: só aparece depois do login (app.js põe a classe "logado" no body). -->
   <nav class="menu-lateral" aria-label="Menu principal">
     <button type="button" id="menu-inicio">Início</button>
     <button type="button" id="menu-clientes">Clientes</button>
-    <button type="button" id="menu-sair" class="sair">Sair desta conta</button>
   </nav>
 
   <main class="conteudo">

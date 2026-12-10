@@ -1,25 +1,35 @@
 /* styles.css — Adna Vendas
-   Paleta: fundo rosa muito claro #fdf2ef, vinho #a8324a para ações
-   e menu, creme, rosa suave, lilás e dourado discreto.
+   Paleta nova (2026-12-10, escolha do Adrian):
+   rosa vibrante #FC3B7F (principal), creme claro #FEF1CF (fundo e
+   texto sobre rosa/azul), azul intenso #0032A8 (secundário).
+   Fundo geral creme, cabeçalho e botões principais rosa com texto
+   creme, botões secundários azul com texto creme. Texto normal
+   escuro sobre creme, para a Adna ler bem.
    Letras grandes e legíveis. Botões com pelo menos 48 px de altura.
    Títulos em Georgia (serifada). Nome da marca em cursiva. */
 
 :root {
-  --fundo: #fdf2ef;
-  --vinho: #a8324a;
-  --vinho-escuro: #7e2436;
-  --creme: #fff8ef;
-  --rosa: #f6d9d4;
-  --rosa-suave: #fbe9e4;
-  --lilas: #e6ddf2;
-  --dourado: #c9a24b;
-  --texto: #3d2430;
-  --texto-suave: #6d4a55;
+  --fundo: #FEF1CF;
+  --rosa: #FC3B7F;
+  --rosa-escuro: #d81e60;
+  --azul: #0032A8;
+  --azul-escuro: #00267e;
+  --azul-claro: #dbe4ff;
+  --vinho: #FC3B7F;
+  --vinho-escuro: #d81e60;
+  --creme: #FEF1CF;
+  --cartao: #ffffff;
+  --rosa-suave: #ffe4ee;
+  --rosa-claro: #ffd1e3;
+  --lilas: #dbe4ff;
+  --dourado: #0032A8;
+  --texto: #2b1a22;
+  --texto-suave: #5c3a48;
   --verde: #0a7d4f;
   --turquesa: #00907a; /* saldo positivo: cor vibrante, com contraste */
   --cinza-neutro: #6b7280;
-  --borda: #ecc9c4;
-  --sombra: rgba(124, 42, 60, 0.16);
+  --borda: #f0a6c2;
+  --sombra: rgba(252, 59, 127, 0.18);
 }
 
 * { box-sizing: border-box; }
@@ -60,19 +70,31 @@ body[data-rolagem="2"] .decor-3 { opacity: 0.28; }
   position: relative;
   z-index: 2;
   text-align: center;
-  padding: 28px 16px 8px;
+  padding: 28px 16px 20px;
+  background: var(--rosa);
+  border-radius: 0 0 24px 24px;
+  box-shadow: 0 6px 20px var(--sombra);
 }
 .marca {
   font-family: "Brush Script MT", "Segoe Script", cursive;
   font-size: 3rem;
-  color: var(--vinho);
+  color: var(--creme);
   margin: 0;
   line-height: 1.1;
 }
 .subtitulo {
   margin: 4px 0 0;
-  color: var(--texto-suave);
+  color: var(--creme);
   font-size: 1.05rem;
+}
+/* Menu da conta (3 pontinhos) no canto direito do cabeçalho.
+   Só aparece depois do login. */
+.menu-conta { display: none; position: absolute; top: 16px; right: 16px; }
+body.logado .menu-conta { display: block; }
+.menu-conta > button {
+  background: var(--creme);
+  color: var(--rosa);
+  border: none;
 }
 
 .conteudo {
@@ -115,10 +137,10 @@ body.logado .menu-lateral { display: flex; }
 .tela.visivel { display: block; }
 
 .cartao {
-  background: var(--creme);
+  background: var(--cartao);
   border: 1px solid var(--borda);
   border-radius: 22px;
-  box-shadow: 0 6px 0 rgba(168, 50, 74, 0.08), 0 10px 24px var(--sombra);
+  box-shadow: 0 6px 0 rgba(252, 59, 127, 0.08), 0 10px 24px var(--sombra);
   padding: 24px;
   margin-bottom: 20px;
 }
@@ -152,8 +174,9 @@ button { cursor: pointer; }
   font-size: 1.2rem;
 }
 .botao:hover { background: var(--vinho-escuro); }
-.botao.secundario { background: #fff; color: var(--vinho); border: 2px solid var(--vinho); }
-.botao.perigo { background: #fff; color: var(--vinho); border: 2px solid var(--vinho); }
+.botao.secundario { background: var(--azul); color: var(--creme); border: 2px solid var(--azul); }
+.botao.secundario:hover { background: var(--azul-escuro); }
+.botao.perigo { background: var(--rosa); color: var(--creme); border: 2px solid var(--rosa); }
 .botao.largo { width: 100%; margin-top: 10px; }
 .botao:disabled { opacity: 0.55; cursor: wait; }
 
@@ -268,12 +291,12 @@ textarea { min-height: 110px; resize: vertical; }
 
 /* ---------- painel de vidro líquido do gráfico ---------- */
 .painel-vidro {
-  background: linear-gradient(135deg, rgba(246, 217, 212, 0.72), rgba(255, 248, 239, 0.55));
+  background: linear-gradient(135deg, rgba(252, 59, 127, 0.22), rgba(254, 241, 207, 0.65));
   -webkit-backdrop-filter: blur(14px) saturate(1.3);
   backdrop-filter: blur(14px) saturate(1.3);
   border: 1px solid rgba(255, 255, 255, 0.75);
   border-radius: 24px;
-  box-shadow: 0 12px 32px rgba(168, 50, 74, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  box-shadow: 0 12px 32px rgba(252, 59, 127, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.8);
   padding: 22px;
   margin-bottom: 20px;
   position: relative;
@@ -356,7 +379,7 @@ textarea { min-height: 110px; resize: vertical; }
 .menu-tres-pontos > button {
   min-width: 52px; min-height: 52px;
   border-radius: 14px; border: 2px solid var(--borda);
-  background: var(--creme); font-size: 1.5rem; line-height: 1;
+  background: #fff; font-size: 1.5rem; line-height: 1;
 }
 .menu-tres-pontos .opcoes {
   display: none;
@@ -437,7 +460,7 @@ textarea { min-height: 110px; resize: vertical; }
 .modal-fundo {
   display: none;
   position: fixed; inset: 0;
-  background: rgba(61, 36, 48, 0.55);
+  background: rgba(43, 26, 34, 0.55);
   z-index: 50;
   align-items: flex-start;
   justify-content: center;
@@ -446,7 +469,7 @@ textarea { min-height: 110px; resize: vertical; }
 }
 .modal-fundo.visivel { display: flex; }
 .modal {
-  background: var(--creme);
+  background: var(--cartao);
   border-radius: 22px;
   padding: 26px;
   max-width: 560px;

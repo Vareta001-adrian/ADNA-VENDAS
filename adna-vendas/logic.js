@@ -29,6 +29,10 @@
 // - Busca por nome ignora acentos: "Joao" acha "João".
 // - Cliente arquivado entra no Total na rua e pode receber compra,
 //   pagamento e demais ações normalmente.
+// - Decisão nova com o Adrian em 2026-12-10: excluir cliente apaga
+//   TUDO, cliente + todas as compras e pagamentos dele, mesmo com
+//   dívida. A dívida some do Total na rua. Não dá para desfazer.
+//   Por isso a exclusão sempre pede confirmação antes.
 
 (function (global) {
   "use strict";
@@ -227,6 +231,16 @@
     return lancamento;
   }
 
+  // Excluir cliente: apaga o cliente E todos os lançamentos dele
+  // (compras e pagamentos), mesmo com dívida. Não dá para desfazer.
+  // Devolve listas novas, sem o cliente e sem os lançamentos dele.
+  function excluirCliente(clientes, lancamentos, clienteId) {
+    return {
+      clientes: clientes.filter(function (c) { return c.id !== clienteId; }),
+      lancamentos: lancamentos.filter(function (l) { return l.clienteId !== clienteId; }),
+    };
+  }
+
   // ---------- saldo ----------
 
   // Saldo em centavos: pagamentos - compras no crediário.
@@ -386,6 +400,7 @@
     registrarCompra: registrarCompra,
     registrarPagamento: registrarPagamento,
     estornar: estornar,
+    excluirCliente: excluirCliente,
     parteCrediario: parteCrediario,
     saldoCliente: saldoCliente,
     quantoDeve: quantoDeve,
