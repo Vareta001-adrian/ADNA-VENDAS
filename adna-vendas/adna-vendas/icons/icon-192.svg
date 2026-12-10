@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 192 192">
+  <rect width="192" height="192" rx="42" fill="#a8324a"/>
+  <rect x="6" y="6" width="180" height="180" rx="38" fill="none" stroke="#f3d9a4" stroke-width="3" opacity="0.7"/>
+  <g fill="#fdf2ef">
+    <circle cx="96" cy="62" r="14"/>
+    <circle cx="72" cy="84" r="14"/>
+    <circle cx="120" cy="84" r="14"/>
+    <circle cx="82" cy="106" r="14"/>
+    <circle cx="110" cy="106" r="14"/>
+    <circle cx="96" cy="86" r="12" fill="#f3d9a4"/>
+  </g>
+  <rect x="88" y="118" width="16" height="34" rx="6" fill="#fdf2ef"/>
+  <rect x="78" y="152" width="36" height="12" rx="6" fill="#f3d9a4"/>
+  <text x="96" y="180" text-anchor="middle" font-family="Georgia, serif" font-size="13" fill="#fdf2ef">Adna Vendas</text>
+</svg>
