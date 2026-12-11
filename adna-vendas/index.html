@@ -173,6 +173,9 @@
     <section id="tela-clientes" class="tela" aria-label="Clientes">
       <div class="cartao entrar">
         <h2>Clientes</h2>
+        <div class="linha-botoes">
+          <button type="button" id="botao-adicionar-cliente" class="botao largo">Adicionar cliente</button>
+        </div>
         <div class="busca-linha">
           <div class="campo-busca">
             <label for="busca-cliente">Buscar por nome</label>
@@ -184,9 +187,6 @@
         </label>
         <ul class="lista-clientes" id="lista-clientes"></ul>
         <p id="clientes-vazio" class="vazio" hidden>Nenhum cliente por aqui ainda. Toque em "Adicionar cliente" para criar o primeiro.</p>
-        <div class="linha-botoes">
-          <button type="button" id="botao-adicionar-cliente" class="botao largo">Adicionar cliente</button>
-        </div>
       </div>
     </section>
 
@@ -195,6 +195,7 @@
       <div class="cartao entrar">
         <button type="button" id="ficha-voltar" class="botao secundario">← Voltar para clientes</button>
         <h2 id="ficha-nome">Cliente</h2>
+        <p id="ficha-observacao" class="ficha-observacao" hidden></p>
         <p id="ficha-avisos"></p>
         <div class="resumo-ficha">
           <div class="item">
@@ -280,8 +281,6 @@
       <div class="linha-botoes" id="modal-botoes"></div>
     </div>
   </div>
-
-  <div class="status-sincronizacao" id="status-sincronizacao">Salvo</div>
 
   <script src="config.js"></script>
   <script src="logic.js"></script>

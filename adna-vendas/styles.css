@@ -68,7 +68,7 @@ body[data-rolagem="2"] .decor-3 { opacity: 0.28; }
 /* ---------- marca e layout ---------- */
 .cabecalho {
   position: relative;
-  z-index: 2;
+  z-index: 10;
   text-align: center;
   padding: 28px 16px 20px;
   background: var(--rosa);
@@ -88,14 +88,18 @@ body[data-rolagem="2"] .decor-3 { opacity: 0.28; }
   font-size: 1.05rem;
 }
 /* Menu da conta (3 pontinhos) no canto direito do cabeçalho.
-   Só aparece depois do login. */
-.menu-conta { display: none; position: absolute; top: 16px; right: 16px; }
-body.logado .menu-conta { display: block; }
-.menu-conta > button {
+   Só aparece depois do login. O seletor duplo
+   .menu-tres-pontos.menu-conta é de propósito: a regra geral
+   .menu-tres-pontos vem depois no arquivo e anulava o
+   position:absolute, jogando o botão para o meio. */
+.menu-tres-pontos.menu-conta { display: none; position: absolute; top: 16px; right: 16px; z-index: 20; }
+body.logado .menu-tres-pontos.menu-conta { display: block; }
+.menu-tres-pontos.menu-conta > button {
   background: var(--creme);
   color: var(--rosa);
   border: none;
 }
+.menu-tres-pontos.menu-conta .opcoes { z-index: 30; }
 
 .conteudo {
   position: relative;
@@ -376,6 +380,9 @@ textarea { min-height: 110px; resize: vertical; }
 .etiqueta.saldo-alto { background: #fff3f0; color: var(--vinho); border: 1px solid var(--vinho); }
 
 .menu-tres-pontos { position: relative; }
+/* Reforço: o menu da conta continua absoluto no canto direito
+   do cabeçalho, mesmo com a regra acima. */
+.menu-tres-pontos.menu-conta { position: absolute; top: 16px; right: 16px; z-index: 20; }
 .menu-tres-pontos > button {
   min-width: 52px; min-height: 52px;
   border-radius: 14px; border: 2px solid var(--borda);
@@ -403,6 +410,7 @@ textarea { min-height: 110px; resize: vertical; }
 .menu-tres-pontos .opcoes button:hover { background: var(--rosa-suave); }
 
 /* ---------- ficha e histórico ---------- */
+.ficha-observacao { font-size: 1.15rem; color: var(--texto-suave); margin: -8px 0 8px; }
 .resumo-ficha { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0; }
 @media (min-width: 640px) { .resumo-ficha { grid-template-columns: repeat(4, 1fr); } }
 .resumo-ficha .item { background: #fff; border: 1px solid var(--borda); border-radius: 14px; padding: 14px; text-align: center; }
@@ -476,19 +484,9 @@ textarea { min-height: 110px; resize: vertical; }
   width: 100%;
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.3);
 }
-.status-sincronizacao {
-  position: fixed;
-  bottom: 16px; right: 16px;
-  background: #fff;
-  border: 2px solid var(--borda);
-  border-radius: 999px;
-  padding: 10px 18px;
-  font-size: 1.05rem;
-  font-weight: 700;
-  color: var(--texto-suave);
-  z-index: 40;
-  box-shadow: 0 6px 18px var(--sombra);
-}
+/* A barrinha de status de sincronização foi removida na v5:
+   a Adna não precisa ver "Sem conexão — salvo neste aparelho".
+   O aplicativo salva quieto. */
 .aviso-supabase {
   background: #fff8e6;
   border: 2px solid var(--dourado);

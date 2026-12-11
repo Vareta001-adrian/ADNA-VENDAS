@@ -3,7 +3,7 @@
 // rápido e poder ser instalado. Os dados dos clientes NÃO ficam
 // aqui: ficam no localStorage e no Supabase (ver app.js).
 
-var VERSAO_CACHE = "adna-vendas-v3";
+var VERSAO_CACHE = "adna-vendas-v5";
 var ARQUIVOS = [
   "./",
   "./index.html",

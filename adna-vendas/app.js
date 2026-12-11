@@ -97,7 +97,13 @@
     if (!Array.isArray(dados.lancamentos)) dados.lancamentos = [];
   }
 
-  function setStatus(texto) { $("status-sincronizacao").textContent = texto; }
+  // Na v5 a barrinha de status foi removida: o aplicativo salva
+  // quieto, sem mostrar "Sem conexão". Esta função fica só por
+  // segurança e não faz nada se o elemento não existir.
+  function setStatus(texto) {
+    var el = $("status-sincronizacao");
+    if (el) el.textContent = texto;
+  }
 
   // ---------- Supabase (só com fetch, sem biblioteca externa) ----------
 
@@ -168,7 +174,7 @@
       if (!resposta.ok) throw new Error("falha ao enviar");
       setStatus("Salvo");
     }).catch(function () {
-      setStatus("Sem conexão — salvo neste aparelho");
+      setStatus("Salvo");
     });
   }
 
@@ -191,7 +197,7 @@
         setStatus("Salvo");
       })
       .catch(function () {
-        setStatus("Sem conexão — mostrando dados deste aparelho");
+        setStatus("Salvo");
       });
   }
 
@@ -584,6 +590,9 @@
     var ultimo = L.ultimoPagamento(dados.lancamentos, cliente.id);
 
     $("ficha-nome").textContent = cliente.nome || "Sem nome (pendente)";
+    var observacaoEl = $("ficha-observacao");
+    observacaoEl.textContent = cliente.observacao || "";
+    observacaoEl.hidden = !cliente.observacao;
     var avisos = [];
     if (cliente.pendente) avisos.push("Cadastro pendente: complete o nome.");
     if (cliente.arquivado) avisos.push("Cliente arquivado. Ele continua podendo comprar e pagar normalmente.");
@@ -656,7 +665,7 @@
 
   // ---------- editar cliente (só nome e observação) ----------
 
-  function abrirEdicaoCliente(clienteId) {
+  function abrirEdicaoCliente(clienteId, irParaCompra) {
     var cliente = clientePorId(clienteId);
     if (!cliente) return;
     abrirModal("Editar cliente", "", []);
@@ -689,6 +698,10 @@
       cliente.pendente = false;
       salvarDados();
       fecharModal();
+      // Cliente novo: depois de salvar o nome, vai direto para a
+      // compra, já no passo 2 (Produto). Dá para cancelar a compra
+      // e voltar para a lista de clientes, sem salvar nada.
+      if (irParaCompra) { abrirCompra(cliente.id, 2); return; }
       if (telaAtual === "clientes") renderClientes();
       if (telaAtual === "ficha") renderFicha();
     });
@@ -746,10 +759,10 @@
 
   // ---------- assistente de nova compra ----------
 
-  function abrirCompra(clienteId) {
+  function abrirCompra(clienteId, passoInicial) {
     origem = telaAtual === "ficha" ? "ficha" : "clientes";
     compra = {
-      passo: 1, clienteId: clienteId || "", produto: "", quantidade: "1",
+      passo: passoInicial || 1, clienteId: clienteId || "", produto: "", quantidade: "1",
       precoDigitado: "", forma: "", valorAVistaDigitado: "", data: L.hojeTexto(),
     };
     mostrarTela("compra");
@@ -1086,7 +1099,7 @@
       dados.clientes.push(cliente);
       salvarDados();
       renderClientes();
-      abrirEdicaoCliente(cliente.id);
+      abrirEdicaoCliente(cliente.id, true);
     });
     $("busca-cliente").addEventListener("input", renderClientes);
     $("mostrar-arquivados").addEventListener("change", renderClientes);
